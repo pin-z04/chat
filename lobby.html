@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>聊天室大廳</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="top">
+  暱稱：<input id="nameInput" placeholder="輸入暱稱">
+  <button onclick="createChat()">➕ 新增聊天室</button>
+  <input id="searchChat" placeholder="搜尋聊天室"/>
+</div>
+
+<!-- 聊天室列表 -->
+<div id="chatList" class="chat-list"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/lobby.js"></script>
+<script>
+  // 讓搜尋聊天室功能生效
+  const searchChatInput = document.getElementById("searchChat");
+  searchChatInput.addEventListener("input", e => {
+    const val = e.target.value.toLowerCase();
+    document.querySelectorAll("#chatList .chat-item").forEach(div => {
+      div.style.display = div.innerText.toLowerCase().includes(val) ? "block" : "none";
+    });
+  });
+
+  // 將暱稱存入 localStorage，方便 lobby.js 取得
+  const nameInput = document.getElementById("nameInput");
+  nameInput.value = localStorage.getItem("nickname") || "";
+  nameInput.addEventListener("change", e => {
+    localStorage.setItem("nickname", e.target.value.trim() || "訪客");
+  });
+</script>
+</body>
+</html>
